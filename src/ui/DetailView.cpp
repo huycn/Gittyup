@@ -532,6 +532,16 @@ DetailView::DetailView(const git::Repository &repo, QWidget *parent)
 
   mTabs->addTab(mContent, tr("Changes"));
   mTabs->addTab(mDetail, tr("Commit"));
+
+  // Activating the Commit tab while the commit editor is shown puts the
+  // cursor in the message field, ready to type.
+  connect(mTabs, &QTabWidget::currentChanged, this, [this](int index) {
+    if (mTabs->widget(index) != mDetail ||
+        mDetail->currentIndex() != EditorIndex)
+      return;
+
+    mCommitEditor->focusMessage();
+  });
 }
 
 DetailView::~DetailView() {}

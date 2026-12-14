@@ -38,6 +38,8 @@ public:
   void setMessage(const QStringList &files);
   void setMessage(const QString &message);
   QString message() const;
+  // Gives the message field the keyboard focus if it can be edited.
+  void focusMessage();
   void setDiff(const git::Diff &diff);
 
 public slots:

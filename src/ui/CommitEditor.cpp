@@ -621,6 +621,11 @@ void CommitEditor::setMessage(const QString &message) {
 
 QString CommitEditor::message() const { return mMessage->toPlainText(); }
 
+void CommitEditor::focusMessage() {
+  if (mMessage->isEnabled() && !mMessage->isReadOnly())
+    mMessage->setFocus(Qt::OtherFocusReason);
+}
+
 void CommitEditor::setDiff(const git::Diff &diff) {
   mDiff = diff;
   updateButtons(false);
